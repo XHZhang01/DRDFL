@@ -1,0 +1,66 @@
+{
+  "method": "DRDFL",
+  "data": "data/synthetic_ksin.npz",
+  "data_sha256": "dff74324c41bfb73242fdbeed0ab92c75be5485fc49bcfc29f0095a9ae73d20f",
+  "threads": 5,
+  "config": {
+    "alpha": 0.1,
+    "beta": 0.2,
+    "p": 2,
+    "tau": 0.1,
+    "eps_rel": 0.002,
+    "eps": null,
+    "model": "cnf",
+    "model_kwargs": {},
+    "n_particles": 100,
+    "pretrain_epochs": 300,
+    "pretrain_lr": 0.001,
+    "pretrain_batch": 128,
+    "pretrain_patience": 20,
+    "epochs": 80,
+    "patience": 10,
+    "lr": 0.0001,
+    "batch_pre": 32,
+    "batch_cal": 100,
+    "nll_weight": 0.0,
+    "grad_clip": 1.0,
+    "solver_rel_tol": 1e-10,
+    "eval_chunk": 128,
+    "exact_coverage": true,
+    "seed": 0
+  },
+  "reproduce": "python run_drdfl.py --config configs/drdfl_cnf_w2.json --out runs/<new_dir>",
+  "reference": {
+    "run_dir": "runs/cnf_w2_e80",
+    "environment": null,
+    "best_epoch": 74,
+    "epochs_run": 80,
+    "pretrain_epochs_run": 102,
+    "best_pretrain_val_nll": 23.164561958788113,
+    "eps": 7.021385102755211e-05,
+    "test": {
+      "test": {
+        "radius": 0.03106270646381227,
+        "task_loss": 0.0006223113468633474,
+        "dro_value": 0.02698890861790571,
+        "score_coverage": 0.904,
+        "loss_below_J": 1.0,
+        "portfolio_max_weight": 0.14688964735905305,
+        "regret": 0.02232190784525176,
+        "regret_std": 0.00663412241987529,
+        "wasserstein_coverage": 0.904
+      },
+      "test_noshift": {
+        "radius": 0.021343988222366765,
+        "task_loss": 6.876729258830707e-05,
+        "dro_value": 0.021839865819058345,
+        "score_coverage": 0.8666666666666667,
+        "loss_below_J": 1.0,
+        "portfolio_max_weight": 0.14487793041451602,
+        "regret": 0.016208864037258717,
+        "regret_std": 0.004113446405661666,
+        "wasserstein_coverage": 0.864
+      }
+    }
+  }
+}

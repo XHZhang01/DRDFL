@@ -1,0 +1,12 @@
+# Core (tested with Python 3.14, numpy 2.5, scipy 1.18, torch 2.15 CPU; cvxpy 1.9, POT 0.9.7)
+numpy
+scipy
+torch>=2.1
+
+# Tests and diagnostics
+pytest
+cvxpy        # Clarabel reference solutions for the DRO layer (tests only)
+POT          # exact OT (W coverage, eps_study.py) and reference Sinkhorn (tests); scipy fallback otherwise
+
+# Plotting (plot_training.py)
+matplotlib

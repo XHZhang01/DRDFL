@@ -1,0 +1,37 @@
+{
+  "method": "DRPtO",
+  "data": "data/synthetic_ksin.npz",
+  "data_sha256": "dff74324c41bfb73242fdbeed0ab92c75be5485fc49bcfc29f0095a9ae73d20f",
+  "threads": 5,
+  "config": {
+    "alpha": 0.1,
+    "beta": 0.2,
+    "p": 2,
+    "tau": 0.1,
+    "eps_rel": 0.002,
+    "eps": null,
+    "model": "cnf",
+    "model_kwargs": {},
+    "n_particles": 100,
+    "pretrain_epochs": 300,
+    "pretrain_lr": 0.001,
+    "pretrain_batch": 128,
+    "pretrain_patience": 20,
+    "solver_rel_tol": 1e-10,
+    "eval_chunk": 128,
+    "exact_coverage": true,
+    "seed": 0
+  },
+  "out": "runs/drpto_cnf_w2",
+  "loaded_from": null,
+  "command": "run_drpto.py --data data/synthetic_ksin.npz --out runs/drpto_cnf_w2 --model cnf --p 2 --threads 5",
+  "started": "2026-12-10T14:48:37",
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "pot": "0.9.7.post1"
+  }
+}

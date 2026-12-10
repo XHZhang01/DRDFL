@@ -1,0 +1,56 @@
+{
+  "file": "data/synthetic_ksin_v2.npz",
+  "sha256": "090c90cf6c6d16d739425cb60f4c0a9a76741041e72afb132d7e5163325a0e35",
+  "command": "python synthetic_data.py --out data/synthetic_ksin_v2.npz --data-seed 0 --noise-scale 0.1 --mean-offset-std 0.1 --mean-slope-scale 0.0 --mean-amp-low 1.0 --mean-amp-high 1.5 --shift-var 0.7",
+  "scenario": "v2: same world (world_seed 0) as data/synthetic_ksin.npz with 10x less within-regime noise, means driven by the sinusoids (small static offsets, no linear term, larger amplitudes) and a stronger covariate shift N(0, 0.7 I) on cal/test. Chosen by a pilot on data_seed 100 (not the reported data_seed 0) so that a learned ranking of assets degrades out of distribution.",
+  "generator": {
+    "n_x": 10,
+    "n_c": 20,
+    "n_comp": 3,
+    "factor_rank": 2,
+    "logit_bias_std": 0.5,
+    "logit_slope_scale": 1.5,
+    "logit_amp_low": 0.5,
+    "logit_amp_high": 1.5,
+    "logit_freq_scale": 3.0,
+    "s_mu": 0.5,
+    "mean_offset_std": 0.1,
+    "mean_slope_scale": 0.0,
+    "mean_amp_low": 1.0,
+    "mean_amp_high": 1.5,
+    "mean_freq_scale": 3.0,
+    "factor_scale": 0.5,
+    "sigma_min": 0.3,
+    "sigma_max": 1.0,
+    "noise_scale": 0.1,
+    "sigma_bias_std": 1.0,
+    "sigma_slope_scale": 1.5,
+    "kappa_low": 0.3,
+    "kappa_high": 0.8,
+    "s_c": 3.0,
+    "r_max": 0.1
+  },
+  "dataset": {
+    "n_train": 1400,
+    "n_val": 350,
+    "n_cal": 375,
+    "n_test": 375,
+    "n_samples": 50,
+    "shift_var": 0.7,
+    "shifted_splits": [
+      "cal",
+      "test"
+    ],
+    "include_noshift": true,
+    "world_seed": 0,
+    "data_seed": 0
+  },
+  "splits": [
+    "train",
+    "val",
+    "cal",
+    "test",
+    "cal_noshift",
+    "test_noshift"
+  ]
+}

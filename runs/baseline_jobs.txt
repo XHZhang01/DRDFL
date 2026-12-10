@@ -1,0 +1,10 @@
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_cnf_s1e-3 --model cnf --epochs 80 --smoothing 1e-3 --threads 5 > runs/sdfl_cnf_s1e-3.log 2>&1
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_cnf_s1e-2 --model cnf --epochs 80 --smoothing 1e-2 --threads 5 > runs/sdfl_cnf_s1e-2.log 2>&1
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_cnf_s1e-1 --model cnf --epochs 80 --smoothing 1e-1 --threads 5 > runs/sdfl_cnf_s1e-1.log 2>&1
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_gmdn_s1e-3 --model gmdn --epochs 120 --smoothing 1e-3 --threads 5 > runs/sdfl_gmdn_s1e-3.log 2>&1
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_gmdn_s1e-2 --model gmdn --epochs 120 --smoothing 1e-2 --threads 5 > runs/sdfl_gmdn_s1e-2.log 2>&1
+python -u run_sdfl.py --data data/synthetic_ksin.npz --out runs/sdfl_gmdn_s1e-1 --model gmdn --epochs 120 --smoothing 1e-1 --threads 5 > runs/sdfl_gmdn_s1e-1.log 2>&1
+python -u run_drpto.py --data data/synthetic_ksin.npz --out runs/drpto_cnf_w1 --model cnf --p 1 --threads 5 > runs/drpto_cnf_w1.log 2>&1
+python -u run_drpto.py --data data/synthetic_ksin.npz --out runs/drpto_cnf_w2 --model cnf --p 2 --threads 5 > runs/drpto_cnf_w2.log 2>&1
+python -u run_drpto.py --data data/synthetic_ksin.npz --out runs/drpto_gmdn_w1 --model gmdn --p 1 --threads 5 > runs/drpto_gmdn_w1.log 2>&1
+python -u run_drpto.py --data data/synthetic_ksin.npz --out runs/drpto_gmdn_w2 --model gmdn --p 2 --threads 5 > runs/drpto_gmdn_w2.log 2>&1

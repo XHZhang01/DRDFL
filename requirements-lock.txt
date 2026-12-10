@@ -1,0 +1,9 @@
+# Exact versions of the recorded runs (configs/environment.json), Python 3.14.4, CPU only.
+# pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
+torch==2.15.0+cpu
+numpy==2.5.5
+scipy==1.18.1
+POT==0.9.7.post1
+cvxpy==1.9.4
+matplotlib==3.11.2
+pytest

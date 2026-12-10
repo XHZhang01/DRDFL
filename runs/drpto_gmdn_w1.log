@@ -1,0 +1,32 @@
+splits: {'train': (1400, (50, 20)), 'val': (350, (50, 20)), 'cal': (375, (50, 20)), 'test': (375, (50, 20)), 'cal_noshift': (375, (50, 20)), 'test_noshift': (375, (50, 20))}
+Sinkhorn eps = 3.747e-04 (eps_rel 0.002 x median pairwise cost 1.8737e-01), p = 1, tau = 0.1
+[pretrain   1] train NLL 27.5564  val NLL 26.5776  *
+[pretrain   2] train NLL 25.7861  val NLL 25.2858  *
+[pretrain   3] train NLL 24.8830  val NLL 24.7881  *
+[pretrain   4] train NLL 24.4327  val NLL 24.4142  *
+[pretrain   5] train NLL 24.0890  val NLL 24.1257  *
+[pretrain   6] train NLL 23.8135  val NLL 23.8917  *
+[pretrain   7] train NLL 23.5818  val NLL 23.6903  *
+[pretrain   8] train NLL 23.3865  val NLL 23.5281  *
+[pretrain   9] train NLL 23.2180  val NLL 23.3986  *
+[pretrain  10] train NLL 23.0874  val NLL 23.2992  *
+[pretrain  11] train NLL 22.9879  val NLL 23.2311  *
+[pretrain  12] train NLL 22.9101  val NLL 23.1884  *
+[pretrain  13] train NLL 22.8506  val NLL 23.1486  *
+[pretrain  14] train NLL 22.7995  val NLL 23.1300  *
+[pretrain  15] train NLL 22.7587  val NLL 23.1013  *
+[pretrain  16] train NLL 22.7138  val NLL 23.0877  *
+[pretrain  17] train NLL 22.6832  val NLL 23.0835  *
+[pretrain  18] train NLL 22.6488  val NLL 23.0732  *
+[pretrain  19] train NLL 22.6163  val NLL 23.0560  *
+[pretrain  20] train NLL 22.5845  val NLL 23.0676
+[pretrain  21] train NLL 22.5578  val NLL 23.0527  *
+[pretrain  23] train NLL 22.5000  val NLL 23.0478  *
+[pretrain  24] train NLL 22.4757  val NLL 23.0393  *
+[pretrain  30] train NLL 22.3553  val NLL 23.0587
+[pretrain  40] train NLL 22.2095  val NLL 23.0764
+pretraining done: best val NLL 23.0393 (standardized units)
+[DRPtO] val task loss 0.00286  radius 0.12689  score cov 0.857
+[test] radius 0.14125  task loss 0.00215  regret 0.02385  score cov 0.899  W cov 0.899  loss<=J 1.000
+[test_noshift] radius 0.12717  task loss 0.00288  regret 0.01902  score cov 0.883  W cov 0.880  loss<=J 1.000
+done in 91s; results in runs/drpto_gmdn_w1

@@ -1,0 +1,66 @@
+{
+  "method": "DRPtO",
+  "data": "data/synthetic_ksin.npz",
+  "data_sha256": "dff74324c41bfb73242fdbeed0ab92c75be5485fc49bcfc29f0095a9ae73d20f",
+  "threads": 5,
+  "config": {
+    "alpha": 0.1,
+    "beta": 0.2,
+    "p": 1,
+    "tau": 0.1,
+    "eps_rel": 0.002,
+    "eps": null,
+    "model": "cnf",
+    "model_kwargs": {},
+    "n_particles": 100,
+    "pretrain_epochs": 300,
+    "pretrain_lr": 0.001,
+    "pretrain_batch": 128,
+    "pretrain_patience": 20,
+    "solver_rel_tol": 1e-10,
+    "eval_chunk": 128,
+    "exact_coverage": true,
+    "seed": 0
+  },
+  "reproduce": "python run_drpto.py --config configs/drpto_cnf_w1.json --out runs/<new_dir>",
+  "reference": {
+    "run_dir": "runs/drpto_cnf_w1",
+    "environment": {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "pot": "0.9.7.post1"
+    },
+    "best_epoch": 0,
+    "epochs_run": 0,
+    "pretrain_epochs_run": 102,
+    "best_pretrain_val_nll": 23.164561958788113,
+    "eps": 0.00037473684373845386,
+    "test": {
+      "test": {
+        "radius": 0.14142897870426208,
+        "task_loss": 0.0021766003847840496,
+        "dro_value": 0.09641519247635089,
+        "score_coverage": 0.8986666666666666,
+        "loss_below_J": 1.0,
+        "portfolio_max_weight": 0.06670412761708305,
+        "regret": 0.023876196883172458,
+        "regret_std": 0.008076498881767372,
+        "wasserstein_coverage": 0.896
+      },
+      "test_noshift": {
+        "radius": 0.1269572256919343,
+        "task_loss": 0.0027203508285906335,
+        "dro_value": 0.08775861757038149,
+        "score_coverage": 0.888,
+        "loss_below_J": 1.0,
+        "portfolio_max_weight": 0.06422340261226915,
+        "regret": 0.018860447573261042,
+        "regret_std": 0.005505193387574758,
+        "wasserstein_coverage": 0.8826666666666667
+      }
+    }
+  }
+}

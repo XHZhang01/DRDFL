@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datasets (25 MB each): regenerate with the command in configs/data_*.json;
+# the result is bit-identical (SHA-256 recorded there)
+data/*.npz
+
+# Incomplete multi-seed study (stopped part-way)
+runs/seeds/
+
+# Runs still in progress; added in a later commit
+runs/v2/

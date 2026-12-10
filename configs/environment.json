@@ -1,0 +1,10 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "pot": "0.9.7.post1",
+  "cpu_threads_used": 5,
+  "note": "runs used torch.set_num_threads(5); float64 on CPU"
+}

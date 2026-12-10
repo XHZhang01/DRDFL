@@ -1,0 +1,44 @@
+splits: {'train': (1400, (50, 20)), 'val': (350, (50, 20)), 'cal': (375, (50, 20)), 'test': (375, (50, 20)), 'cal_noshift': (375, (50, 20)), 'test_noshift': (375, (50, 20))}
+SDFL: SAA lower level, barrier smoothing 0.1 x scale 0.2962 in training, exact SAA (rel_tol 1e-10) in evaluation
+[pretrain   1] train NLL 27.5564  val NLL 26.5776  *
+[pretrain   2] train NLL 25.7861  val NLL 25.2858  *
+[pretrain   3] train NLL 24.8830  val NLL 24.7881  *
+[pretrain   4] train NLL 24.4327  val NLL 24.4142  *
+[pretrain   5] train NLL 24.0890  val NLL 24.1257  *
+[pretrain   6] train NLL 23.8135  val NLL 23.8917  *
+[pretrain   7] train NLL 23.5818  val NLL 23.6903  *
+[pretrain   8] train NLL 23.3865  val NLL 23.5281  *
+[pretrain   9] train NLL 23.2180  val NLL 23.3986  *
+[pretrain  10] train NLL 23.0874  val NLL 23.2992  *
+[pretrain  11] train NLL 22.9879  val NLL 23.2311  *
+[pretrain  12] train NLL 22.9101  val NLL 23.1884  *
+[pretrain  13] train NLL 22.8506  val NLL 23.1486  *
+[pretrain  14] train NLL 22.7995  val NLL 23.1300  *
+[pretrain  15] train NLL 22.7587  val NLL 23.1013  *
+[pretrain  16] train NLL 22.7138  val NLL 23.0877  *
+[pretrain  17] train NLL 22.6832  val NLL 23.0835  *
+[pretrain  18] train NLL 22.6488  val NLL 23.0732  *
+[pretrain  19] train NLL 22.6163  val NLL 23.0560  *
+[pretrain  20] train NLL 22.5845  val NLL 23.0676
+[pretrain  21] train NLL 22.5578  val NLL 23.0527  *
+[pretrain  23] train NLL 22.5000  val NLL 23.0478  *
+[pretrain  24] train NLL 22.4757  val NLL 23.0393  *
+[pretrain  30] train NLL 22.3553  val NLL 23.0587
+[pretrain  40] train NLL 22.2095  val NLL 23.0764
+pretraining done: best val NLL 23.0393 (standardized units)
+[SDFL   0] val task loss -0.00937  (smoothed decision -0.00298)
+[SDFL   1] train task loss (smoothed) -0.00404  | val task loss -0.00936  smoothed -0.00319  assets 2.84  (6s)
+[SDFL   2] train task loss (smoothed) -0.00435  | val task loss -0.00930  smoothed -0.00338  assets 2.75  (5s)
+[SDFL   3] train task loss (smoothed) -0.00454  | val task loss -0.00928  smoothed -0.00359  assets 2.67  (6s)
+[SDFL   4] train task loss (smoothed) -0.00467  | val task loss -0.00920  smoothed -0.00379  assets 2.59  (6s)
+[SDFL   5] train task loss (smoothed) -0.00485  | val task loss -0.00910  smoothed -0.00397  assets 2.50  (6s)
+[SDFL   6] train task loss (smoothed) -0.00503  | val task loss -0.00897  smoothed -0.00413  assets 2.46  (4s)
+[SDFL   7] train task loss (smoothed) -0.00536  | val task loss -0.00882  smoothed -0.00432  assets 2.38  (4s)
+[SDFL   8] train task loss (smoothed) -0.00564  | val task loss -0.00860  smoothed -0.00448  assets 2.31  (4s)
+[SDFL   9] train task loss (smoothed) -0.00570  | val task loss -0.00843  smoothed -0.00464  assets 2.28  (5s)
+[SDFL  10] train task loss (smoothed) -0.00578  | val task loss -0.00821  smoothed -0.00481  assets 2.23  (5s)
+early stopping: no improvement in 10 epochs
+selected epoch 0 (val task loss -0.00937)
+[test] task loss -0.01171  regret 0.00999  loss<=J 0.291  assets 2.27  (smoothed decision: task loss -0.00735)
+[test_noshift] task loss -0.01001  regret 0.00613  loss<=J 0.416  assets 2.83  (smoothed decision: task loss -0.00363)
+done in 120s; results in runs/sdfl_gmdn_s1e-1
