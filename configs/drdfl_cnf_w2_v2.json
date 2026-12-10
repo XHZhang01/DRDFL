@@ -1,0 +1,73 @@
+{
+  "method": "DRDFL",
+  "data": "data/synthetic_ksin_v2.npz",
+  "data_sha256": "090c90cf6c6d16d739425cb60f4c0a9a76741041e72afb132d7e5163325a0e35",
+  "threads": 5,
+  "config": {
+    "alpha": 0.1,
+    "beta": 0.2,
+    "p": 2,
+    "tau": 0.1,
+    "eps_rel": 0.002,
+    "eps": null,
+    "model": "cnf",
+    "model_kwargs": {},
+    "n_particles": 100,
+    "pretrain_epochs": 300,
+    "pretrain_lr": 0.001,
+    "pretrain_batch": 128,
+    "pretrain_patience": 20,
+    "epochs": 80,
+    "patience": 10,
+    "lr": 0.0001,
+    "batch_pre": 32,
+    "batch_cal": 100,
+    "nll_weight": 0.0,
+    "grad_clip": 1.0,
+    "solver_rel_tol": 1e-10,
+    "eval_chunk": 128,
+    "exact_coverage": true,
+    "seed": 0
+  },
+  "reproduce": "python run_drdfl.py --config configs/drdfl_cnf_w2_v2.json --out runs/<new_dir>",
+  "reference": {
+    "run_dir": "runs/v2/drdfl_cnf_w2",
+    "environment": {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+      "pot": "0.9.7.post1"
+    },
+    "best_epoch": 47,
+    "epochs_run": 57,
+    "pretrain_epochs_run": 92,
+    "best_pretrain_val_nll": 18.216215216132348,
+    "eps": 2.0762487556109975e-05,
+    "test": {
+      "test": {
+        "radius": 0.02237691763872474,
+        "task_loss": 0.00573551607605238,
+        "dro_value": 0.03113775899279087,
+        "score_coverage": 0.8906666666666667,
+        "loss_below_J": 0.976,
+        "portfolio_max_weight": 0.12619242929943952,
+        "regret": 0.030017829888371865,
+        "regret_std": 0.005922103005537878,
+        "wasserstein_coverage": 0.8906666666666667
+      },
+      "test_noshift": {
+        "radius": 0.006106536922395144,
+        "task_loss": -0.0045344726458430625,
+        "dro_value": 0.011274170613941857,
+        "score_coverage": 0.912,
+        "loss_below_J": 0.992,
+        "portfolio_max_weight": 0.17385540466792593,
+        "regret": 0.017283318577980645,
+        "regret_std": 0.004334221510689606,
+        "wasserstein_coverage": 0.912
+      }
+    }
+  }
+}

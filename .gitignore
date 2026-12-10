@@ -10,5 +10,5 @@ data/*.npz
 # Incomplete multi-seed study (stopped part-way)
 runs/seeds/
 
-# Runs still in progress; added in a later commit
-runs/v2/
+# GMDN runs on the v2 data, stopped before they finished
+runs/v2/*gmdn*

@@ -1,0 +1,55 @@
+splits: {'train': (1400, (50, 20)), 'val': (350, (50, 20)), 'cal': (375, (50, 20)), 'test': (375, (50, 20)), 'cal_noshift': (375, (50, 20)), 'test_noshift': (375, (50, 20))}
+Sinkhorn eps = 2.038e-04 (eps_rel 0.002 x median pairwise cost 1.0189e-01), p = 1, tau = 0.1
+[pretrain   1] train NLL 28.0947  val NLL 27.6980  *
+[pretrain   2] train NLL 26.8885  val NLL 26.3168  *
+[pretrain   3] train NLL 25.5949  val NLL 25.3347  *
+[pretrain   4] train NLL 24.8102  val NLL 24.8203  *
+[pretrain   5] train NLL 24.3855  val NLL 24.5823  *
+[pretrain   6] train NLL 24.0695  val NLL 24.3156  *
+[pretrain   7] train NLL 23.7879  val NLL 24.1265  *
+[pretrain   8] train NLL 23.5169  val NLL 23.8981  *
+[pretrain   9] train NLL 23.2305  val NLL 23.7465  *
+[pretrain  10] train NLL 22.9552  val NLL 23.4670  *
+[pretrain  11] train NLL 22.6436  val NLL 23.3715  *
+[pretrain  12] train NLL 22.3951  val NLL 23.1262  *
+[pretrain  13] train NLL 22.0987  val NLL 22.9472  *
+[pretrain  14] train NLL 21.7845  val NLL 22.7931  *
+[pretrain  15] train NLL 21.4805  val NLL 22.5930  *
+[pretrain  16] train NLL 21.1705  val NLL 22.3828  *
+[pretrain  17] train NLL 20.8283  val NLL 22.3107  *
+[pretrain  18] train NLL 20.5912  val NLL 22.0995  *
+[pretrain  19] train NLL 20.2968  val NLL 22.0122  *
+[pretrain  20] train NLL 20.0329  val NLL 21.7651  *
+[pretrain  21] train NLL 19.7685  val NLL 21.7039  *
+[pretrain  22] train NLL 19.5079  val NLL 21.5613  *
+[pretrain  23] train NLL 19.2265  val NLL 21.5520  *
+[pretrain  24] train NLL 19.0004  val NLL 21.3463  *
+[pretrain  25] train NLL 18.7536  val NLL 21.2224  *
+[pretrain  26] train NLL 18.4796  val NLL 21.0096  *
+[pretrain  28] train NLL 17.9688  val NLL 20.9178  *
+[pretrain  29] train NLL 17.6497  val NLL 20.7852  *
+[pretrain  30] train NLL 17.3702  val NLL 20.8047
+[pretrain  31] train NLL 17.1898  val NLL 20.6480  *
+[pretrain  32] train NLL 16.9453  val NLL 20.4200  *
+[pretrain  36] train NLL 15.9045  val NLL 20.3669  *
+[pretrain  37] train NLL 15.6800  val NLL 20.1149  *
+[pretrain  38] train NLL 15.4363  val NLL 20.0223  *
+[pretrain  40] train NLL 14.9611  val NLL 19.6823  *
+[pretrain  43] train NLL 14.2592  val NLL 19.4249  *
+[pretrain  48] train NLL 13.1168  val NLL 19.3486  *
+[pretrain  50] train NLL 12.7818  val NLL 19.2286  *
+[pretrain  51] train NLL 12.6222  val NLL 19.0719  *
+[pretrain  52] train NLL 12.4897  val NLL 19.0381  *
+[pretrain  55] train NLL 11.7952  val NLL 19.0175  *
+[pretrain  58] train NLL 11.4186  val NLL 18.8943  *
+[pretrain  60] train NLL 10.9013  val NLL 18.5192  *
+[pretrain  65] train NLL 10.1421  val NLL 18.4684  *
+[pretrain  70] train NLL 9.2163  val NLL 18.9374
+[pretrain  72] train NLL 9.0726  val NLL 18.2162  *
+[pretrain  80] train NLL 7.9501  val NLL 18.9704
+[pretrain  90] train NLL 6.7996  val NLL 19.0263
+pretraining done: best val NLL 18.2162 (standardized units)
+[DRPtO] val task loss -0.00076  radius 0.07608  score cov 0.886
+[test] radius 0.13405  task loss 0.00199  regret 0.02628  score cov 0.888  W cov 0.888  loss<=J 1.000
+[test_noshift] radius 0.07430  task loss -0.00108  regret 0.02074  score cov 0.923  W cov 0.920  loss<=J 1.000
+done in 213s; results in runs/v2/drpto_cnf_w1

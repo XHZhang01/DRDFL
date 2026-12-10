@@ -7,7 +7,7 @@ mean-CVaR portfolio task of Section 5.2. Everything runs in float64 on CPU.
 
 | file | content |
 |---|---|
-| `synthetic_data.py` | Warped K-Sinusoidal data with covariate shift (Appendix M.3) |
+| `synthetic_data.py` | Warped K-Sinusoidal data with covariate shift (Appendix M.3); `--noise-scale` sets the within-regime noise |
 | `drdfl/task.py` | portfolio loss f = max of two affine pieces, Lipschitz constant, hindsight LP (for regret) |
 | `drdfl/dro.py` | differentiable lower level: W1 (eq. 50) and W2 (eq. 52) DRO over M particles |
 | `drdfl/sinkhorn.py` | debiased Sinkhorn divergence (eq. 3) with envelope gradients; exact OT for diagnostics |
@@ -23,6 +23,8 @@ mean-CVaR portfolio task of Section 5.2. Everything runs in float64 on CPU.
 | `record_runs.py` | writes a finished run into `configs/<name>.json` (config + reference results) |
 | `compare_methods.py` | DRDFL vs DRPtO vs SDFL table with paired regret differences (`runs/comparison.md`) |
 | `radius_sensitivity.py` | diagnostic: test regret of a trained model when the calibrated radius is scaled (factor 0 = SAA) |
+| `reference_portfolios.py` | context-free references (equal weights, pooled SAA on the training outcomes) with the same regret, paired against runs |
+| `compare_seeds.py` | mean ± s.e. over seeds for runs in `runs/seeds/seed<k>/` (not used for the reported 1-seed results) |
 | `configs/` | recorded parameters of the reported runs, the data generator config and the software versions |
 | `eps_study.py` | choice of the Sinkhorn entropic weight |
 | `plot_training.py` | training curves from `results.json`: task loss (DRDFL, SDFL) or `--curve nll` (prediction-focused stage = all of DRPtO's training) |
@@ -111,6 +113,60 @@ the data splits, the particle seeds at test, and the regret definition.
   1% to 3% of the calibrated radius: at most 0.80 under shift (three of the four models), and 0.14
   without shift (CNF W1 only). The DRDFL W1 models are best at the calibrated radius they were trained for.
   The DRDFL W2 models are best at a quarter of it (CNF 11.60, GMDN 12.91).
+
+## Results on `data/synthetic_ksin_v2.npz` (CNF, seed 0)
+
+On `data/synthetic_ksin.npz` SDFL beats both robust methods. `synthetic_ksin_v2.npz` is a scenario in
+which the asset ranking learned in distribution stops working under the shift:
+
+```bash
+python synthetic_data.py --out data/synthetic_ksin_v2.npz --data-seed 0 --noise-scale 0.1 \
+    --mean-offset-std 0.1 --mean-slope-scale 0.0 --mean-amp-low 1.0 --mean-amp-high 1.5 --shift-var 0.7
+```
+
+* Same world (`world_seed` 0) as `synthetic_ksin.npz`. `noise_scale` 0.1 divides the within-regime noise
+  by 10 (Λ_k and σ_k(x), so Σ_k(x) → 0.01 Σ_k(x); no random draw changes). The regime means come mostly
+  from the sinusoids: small static offsets (std 0.1 instead of 0.5), no linear term, larger amplitudes
+  (1.0 to 1.5). Which asset is best then depends on x through the sinusoids, and under the shift this
+  dependence has to be extrapolated.
+* The shift is N(0, 0.7 I) on D_cal and D_test. **The paper states N(0, 0.4).** 33% of the shifted
+  test coordinates (98% of the points) lie outside the training cube [−1, 1]^10.
+* The settings were chosen with a pilot on `--data-seed 100` (another draw from the same world), comparing
+  the SAA and W1/W2 DRO decisions of the pretrained CNF and GMDN over noise levels, mean settings and
+  shift strengths. The reported runs use data seed 0, which the pilot did not see. The pilot scripts
+  are not in this repository.
+* The runs use the CNF configs of `synthetic_ksin.npz`; `configs/*_v2.json` differ only in the data
+  path. All seven runs share the same pretraining (bitwise-identical NLL history).
+
+Test regret in 1e-3 (mean ± s.e., 375 points). Δ = row − DRDFL with the same p (for SDFL and the
+references: vs DRDFL W1), paired s.e.; Δ > 0 means DRDFL is better.
+
+| CNF | shifted test | Δ | no-shift test | Δ |
+|---|---|---|---|---|
+| DRDFL W1 | 26.23 ± 0.48 | – | 18.97 ± 0.24 | – |
+| DRDFL W2 | 30.02 ± 0.31 | – | 17.28 ± 0.22 | – |
+| DRPtO W1 | 26.28 ± 0.40 | 0.04 ± 0.19 | 20.74 ± 0.26 | 1.76 ± 0.06 |
+| DRPtO W2 | 31.82 ± 0.31 | 1.80 ± 0.08 | 21.74 ± 0.23 | 4.45 ± 0.13 |
+| SDFL (smoothing 1e-2, selected) | 35.02 ± 1.86 | 8.79 ± 1.70 | 7.21 ± 0.54 | −11.76 ± 0.57 |
+| equal weights (ignores x) | 25.79 ± 0.34 | −0.44 ± 0.34 | 24.06 ± 0.31 | 5.09 ± 0.16 |
+| pooled SAA on train (ignores x) | 25.54 ± 0.51 | −0.69 ± 0.51 | 19.52 ± 0.39 | 0.55 ± 0.28 |
+
+* Under shift, DRDFL W1 has 25% less regret than SDFL (Δ 8.79 ± 1.70; vs DRDFL W2: 5.01 ± 1.79) and
+  ties DRPtO W1. With W2, DRDFL beats DRPtO under shift (1.80 ± 0.08); without shift, DRDFL beats DRPtO
+  with both p.
+* SDFL holds 1 to 2 assets picked by the learned ranking. It is best without shift (7.21, less than half
+  of DRDFL) and worst under shift (4.9 times its no-shift regret).
+* Under shift, the two references that ignore x do as well as DRDFL W1 (Δ −0.44 ± 0.34 and
+  −0.69 ± 0.51). At the calibrated radius the W1 decision is close to equal weights (max weight 0.075,
+  ≈ 20 assets). The gain over SDFL comes from not trusting the learned ranking out of distribution, not
+  from a better use of x.
+* `radius_sensitivity.py` (a test-set diagnostic, not a selection rule): the W2 decisions do best at a
+  fraction of the calibrated radius, and there they beat the references under shift: DRPtO W2
+  22.02 ± 0.41 at 0.1×, DRDFL W2 23.41 ± 0.68 at 0.25×. The W1 decisions improve with the radius up
+  to 2× (DRDFL 25.75 ± 0.37). The SAA decision of the DRDFL W1 model is poor (54.0 under shift, 13.2
+  without), as the model is trained for the robust decision.
+* Files in `runs/v2/`: `comparison_cnf.md`, `reference_portfolios.md`, `radius_sensitivity_cnf.md`,
+  `training_curves_{drdfl,sdfl,nll}_cnf.png`. The GMDN runs on this data were not completed.
 
 ## Implementation choices
 

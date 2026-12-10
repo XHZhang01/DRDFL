@@ -1,0 +1,114 @@
+splits: {'train': (1400, (50, 20)), 'val': (350, (50, 20)), 'cal': (375, (50, 20)), 'test': (375, (50, 20)), 'cal_noshift': (375, (50, 20)), 'test_noshift': (375, (50, 20))}
+Sinkhorn eps = 2.038e-04 (eps_rel 0.002 x median pairwise cost 1.0189e-01), p = 1, tau = 0.1
+[pretrain   1] train NLL 28.0947  val NLL 27.6980  *
+[pretrain   2] train NLL 26.8885  val NLL 26.3168  *
+[pretrain   3] train NLL 25.5949  val NLL 25.3347  *
+[pretrain   4] train NLL 24.8102  val NLL 24.8203  *
+[pretrain   5] train NLL 24.3855  val NLL 24.5823  *
+[pretrain   6] train NLL 24.0695  val NLL 24.3156  *
+[pretrain   7] train NLL 23.7879  val NLL 24.1265  *
+[pretrain   8] train NLL 23.5169  val NLL 23.8981  *
+[pretrain   9] train NLL 23.2305  val NLL 23.7465  *
+[pretrain  10] train NLL 22.9552  val NLL 23.4670  *
+[pretrain  11] train NLL 22.6436  val NLL 23.3715  *
+[pretrain  12] train NLL 22.3951  val NLL 23.1262  *
+[pretrain  13] train NLL 22.0987  val NLL 22.9472  *
+[pretrain  14] train NLL 21.7845  val NLL 22.7931  *
+[pretrain  15] train NLL 21.4805  val NLL 22.5930  *
+[pretrain  16] train NLL 21.1705  val NLL 22.3828  *
+[pretrain  17] train NLL 20.8283  val NLL 22.3107  *
+[pretrain  18] train NLL 20.5912  val NLL 22.0995  *
+[pretrain  19] train NLL 20.2968  val NLL 22.0122  *
+[pretrain  20] train NLL 20.0329  val NLL 21.7651  *
+[pretrain  21] train NLL 19.7685  val NLL 21.7039  *
+[pretrain  22] train NLL 19.5079  val NLL 21.5613  *
+[pretrain  23] train NLL 19.2265  val NLL 21.5520  *
+[pretrain  24] train NLL 19.0004  val NLL 21.3463  *
+[pretrain  25] train NLL 18.7536  val NLL 21.2224  *
+[pretrain  26] train NLL 18.4796  val NLL 21.0096  *
+[pretrain  28] train NLL 17.9688  val NLL 20.9178  *
+[pretrain  29] train NLL 17.6497  val NLL 20.7852  *
+[pretrain  30] train NLL 17.3702  val NLL 20.8047
+[pretrain  31] train NLL 17.1898  val NLL 20.6480  *
+[pretrain  32] train NLL 16.9453  val NLL 20.4200  *
+[pretrain  36] train NLL 15.9045  val NLL 20.3669  *
+[pretrain  37] train NLL 15.6800  val NLL 20.1149  *
+[pretrain  38] train NLL 15.4363  val NLL 20.0223  *
+[pretrain  40] train NLL 14.9611  val NLL 19.6823  *
+[pretrain  43] train NLL 14.2592  val NLL 19.4249  *
+[pretrain  48] train NLL 13.1168  val NLL 19.3486  *
+[pretrain  50] train NLL 12.7818  val NLL 19.2286  *
+[pretrain  51] train NLL 12.6222  val NLL 19.0719  *
+[pretrain  52] train NLL 12.4897  val NLL 19.0381  *
+[pretrain  55] train NLL 11.7952  val NLL 19.0175  *
+[pretrain  58] train NLL 11.4186  val NLL 18.8943  *
+[pretrain  60] train NLL 10.9013  val NLL 18.5192  *
+[pretrain  65] train NLL 10.1421  val NLL 18.4684  *
+[pretrain  70] train NLL 9.2163  val NLL 18.9374
+[pretrain  72] train NLL 9.0726  val NLL 18.2162  *
+[pretrain  80] train NLL 7.9501  val NLL 18.9704
+[pretrain  90] train NLL 6.7996  val NLL 19.0263
+pretraining done: best val NLL 18.2162 (standardized units)
+[DRDFL   0] val task loss -0.00076  radius 0.07608
+[DRDFL   1] train task loss -0.00224  radius 0.06864  | val task loss -0.00105  radius 0.07524  score cov 0.897  (28s)  *
+[DRDFL   2] train task loss -0.00228  radius 0.06789  | val task loss -0.00130  radius 0.07529  score cov 0.903  (24s)  *
+[DRDFL   3] train task loss -0.00252  radius 0.06877  | val task loss -0.00154  radius 0.07472  score cov 0.903  (30s)  *
+[DRDFL   4] train task loss -0.00282  radius 0.06986  | val task loss -0.00167  radius 0.07536  score cov 0.897  (20s)  *
+[DRDFL   5] train task loss -0.00294  radius 0.06995  | val task loss -0.00167  radius 0.07700  score cov 0.914  (22s)
+[DRDFL   6] train task loss -0.00312  radius 0.06911  | val task loss -0.00174  radius 0.07714  score cov 0.926  (26s)  *
+[DRDFL   7] train task loss -0.00311  radius 0.06873  | val task loss -0.00181  radius 0.07677  score cov 0.920  (30s)  *
+[DRDFL   8] train task loss -0.00345  radius 0.06892  | val task loss -0.00190  radius 0.07657  score cov 0.903  (26s)  *
+[DRDFL   9] train task loss -0.00348  radius 0.06933  | val task loss -0.00195  radius 0.07700  score cov 0.897  (21s)  *
+[DRDFL  10] train task loss -0.00353  radius 0.06952  | val task loss -0.00199  radius 0.07736  score cov 0.897  (26s)  *
+[DRDFL  11] train task loss -0.00374  radius 0.06960  | val task loss -0.00202  radius 0.07685  score cov 0.914  (23s)  *
+[DRDFL  12] train task loss -0.00340  radius 0.06945  | val task loss -0.00208  radius 0.07605  score cov 0.903  (24s)  *
+[DRDFL  13] train task loss -0.00342  radius 0.06891  | val task loss -0.00212  radius 0.07536  score cov 0.897  (20s)  *
+[DRDFL  14] train task loss -0.00370  radius 0.06905  | val task loss -0.00212  radius 0.07636  score cov 0.926  (23s)  *
+[DRDFL  15] train task loss -0.00370  radius 0.06935  | val task loss -0.00211  radius 0.07776  score cov 0.937  (22s)
+[DRDFL  16] train task loss -0.00365  radius 0.06868  | val task loss -0.00213  radius 0.07844  score cov 0.931  (25s)  *
+[DRDFL  17] train task loss -0.00414  radius 0.06901  | val task loss -0.00216  radius 0.07823  score cov 0.914  (27s)  *
+[DRDFL  18] train task loss -0.00397  radius 0.06954  | val task loss -0.00218  radius 0.07832  score cov 0.920  (25s)  *
+[DRDFL  19] train task loss -0.00376  radius 0.07027  | val task loss -0.00218  radius 0.07854  score cov 0.931  (29s)
+[DRDFL  20] train task loss -0.00403  radius 0.06990  | val task loss -0.00209  radius 0.07988  score cov 0.937  (24s)
+[DRDFL  21] train task loss -0.00401  radius 0.06915  | val task loss -0.00208  radius 0.08056  score cov 0.943  (27s)
+[DRDFL  22] train task loss -0.00382  radius 0.06949  | val task loss -0.00211  radius 0.08026  score cov 0.937  (23s)
+[DRDFL  23] train task loss -0.00403  radius 0.07056  | val task loss -0.00215  radius 0.07997  score cov 0.926  (17s)
+[DRDFL  24] train task loss -0.00407  radius 0.06992  | val task loss -0.00220  radius 0.07942  score cov 0.920  (18s)  *
+[DRDFL  25] train task loss -0.00440  radius 0.06891  | val task loss -0.00218  radius 0.07910  score cov 0.926  (25s)
+[DRDFL  26] train task loss -0.00407  radius 0.06922  | val task loss -0.00224  radius 0.07799  score cov 0.914  (23s)  *
+[DRDFL  27] train task loss -0.00425  radius 0.06889  | val task loss -0.00228  radius 0.07855  score cov 0.914  (25s)  *
+[DRDFL  28] train task loss -0.00423  radius 0.06811  | val task loss -0.00236  radius 0.07844  score cov 0.920  (16s)  *
+[DRDFL  29] train task loss -0.00435  radius 0.06884  | val task loss -0.00230  radius 0.07931  score cov 0.937  (26s)
+[DRDFL  30] train task loss -0.00408  radius 0.06828  | val task loss -0.00232  radius 0.07901  score cov 0.943  (22s)
+[DRDFL  31] train task loss -0.00365  radius 0.06855  | val task loss -0.00232  radius 0.07875  score cov 0.943  (22s)
+[DRDFL  32] train task loss -0.00436  radius 0.06926  | val task loss -0.00233  radius 0.07868  score cov 0.949  (23s)
+[DRDFL  33] train task loss -0.00422  radius 0.06931  | val task loss -0.00234  radius 0.07886  score cov 0.949  (15s)
+[DRDFL  34] train task loss -0.00468  radius 0.06783  | val task loss -0.00236  radius 0.07787  score cov 0.931  (23s)  *
+[DRDFL  35] train task loss -0.00436  radius 0.06748  | val task loss -0.00232  radius 0.07876  score cov 0.943  (23s)
+[DRDFL  36] train task loss -0.00429  radius 0.06790  | val task loss -0.00231  radius 0.07938  score cov 0.949  (25s)
+[DRDFL  37] train task loss -0.00455  radius 0.06761  | val task loss -0.00233  radius 0.07934  score cov 0.926  (22s)
+[DRDFL  38] train task loss -0.00464  radius 0.06819  | val task loss -0.00231  radius 0.07977  score cov 0.943  (19s)
+[DRDFL  39] train task loss -0.00438  radius 0.06885  | val task loss -0.00236  radius 0.07914  score cov 0.931  (20s)
+[DRDFL  40] train task loss -0.00412  radius 0.06828  | val task loss -0.00234  radius 0.07918  score cov 0.943  (20s)
+[DRDFL  41] train task loss -0.00406  radius 0.06788  | val task loss -0.00234  radius 0.07988  score cov 0.949  (24s)
+[DRDFL  42] train task loss -0.00428  radius 0.06843  | val task loss -0.00235  radius 0.08032  score cov 0.954  (21s)
+[DRDFL  43] train task loss -0.00451  radius 0.06873  | val task loss -0.00238  radius 0.07923  score cov 0.943  (26s)  *
+[DRDFL  44] train task loss -0.00424  radius 0.06812  | val task loss -0.00243  radius 0.07786  score cov 0.937  (23s)  *
+[DRDFL  45] train task loss -0.00449  radius 0.06761  | val task loss -0.00244  radius 0.07805  score cov 0.926  (23s)  *
+[DRDFL  46] train task loss -0.00449  radius 0.06686  | val task loss -0.00251  radius 0.07727  score cov 0.920  (19s)  *
+[DRDFL  47] train task loss -0.00429  radius 0.06779  | val task loss -0.00261  radius 0.07637  score cov 0.914  (23s)  *
+[DRDFL  48] train task loss -0.00452  radius 0.06785  | val task loss -0.00258  radius 0.07626  score cov 0.909  (23s)
+[DRDFL  49] train task loss -0.00464  radius 0.06704  | val task loss -0.00256  radius 0.07589  score cov 0.909  (25s)
+[DRDFL  50] train task loss -0.00465  radius 0.06767  | val task loss -0.00258  radius 0.07654  score cov 0.920  (25s)
+[DRDFL  51] train task loss -0.00466  radius 0.06762  | val task loss -0.00256  radius 0.07781  score cov 0.926  (21s)
+[DRDFL  52] train task loss -0.00463  radius 0.06886  | val task loss -0.00259  radius 0.07792  score cov 0.920  (20s)
+[DRDFL  53] train task loss -0.00437  radius 0.06801  | val task loss -0.00255  radius 0.07838  score cov 0.926  (22s)
+[DRDFL  54] train task loss -0.00479  radius 0.06713  | val task loss -0.00249  radius 0.07899  score cov 0.937  (23s)
+[DRDFL  55] train task loss -0.00439  radius 0.06817  | val task loss -0.00249  radius 0.07924  score cov 0.943  (22s)
+[DRDFL  56] train task loss -0.00457  radius 0.06727  | val task loss -0.00245  radius 0.07939  score cov 0.949  (20s)
+[DRDFL  57] train task loss -0.00493  radius 0.06721  | val task loss -0.00244  radius 0.07954  score cov 0.949  (23s)
+early stopping: no improvement in 10 epochs
+selected epoch 47 (val task loss -0.00261)
+[test] radius 0.15115  task loss 0.00195  regret 0.02623  score cov 0.891  W cov 0.891  loss<=J 1.000
+[test_noshift] radius 0.07687  task loss -0.00284  regret 0.01897  score cov 0.901  W cov 0.901  loss<=J 1.000
+done in 1548s; results in runs/v2/drdfl_cnf_w1

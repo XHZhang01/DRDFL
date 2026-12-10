@@ -1,0 +1,6 @@
+"$PY" -u run_drdfl.py --config configs/drdfl_cnf_w2.json --data data/synthetic_ksin_v2.npz --out runs/v2/drdfl_cnf_w2 > runs/v2/drdfl_cnf_w2.log 2>&1
+"$PY" -u run_sdfl.py --config configs/sdfl_cnf_s1e-3.json --data data/synthetic_ksin_v2.npz --out runs/v2/sdfl_cnf_s1e-3 > runs/v2/sdfl_cnf_s1e-3.log 2>&1
+"$PY" -u run_sdfl.py --config configs/sdfl_cnf_s1e-2.json --data data/synthetic_ksin_v2.npz --out runs/v2/sdfl_cnf_s1e-2 > runs/v2/sdfl_cnf_s1e-2.log 2>&1
+"$PY" -u run_sdfl.py --config configs/sdfl_cnf_s1e-1.json --data data/synthetic_ksin_v2.npz --out runs/v2/sdfl_cnf_s1e-1 > runs/v2/sdfl_cnf_s1e-1.log 2>&1
+"$PY" -u run_drpto.py --config configs/drpto_cnf_w1.json --data data/synthetic_ksin_v2.npz --out runs/v2/drpto_cnf_w1 > runs/v2/drpto_cnf_w1.log 2>&1
+"$PY" -u run_drpto.py --config configs/drpto_cnf_w2.json --data data/synthetic_ksin_v2.npz --out runs/v2/drpto_cnf_w2 > runs/v2/drpto_cnf_w2.log 2>&1
